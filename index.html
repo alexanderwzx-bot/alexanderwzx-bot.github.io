@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Color Light</title>
+<style>
+  body { background-color: #111; color: #fff; font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+  h1 { margin-bottom: 40px; }
+  .lamp { width: 150px; height: 150px; background-color: #222; border-radius: 50%; margin: 0 auto 40px auto; box-shadow: 0 0 50px #000; transition: background-color 0.3s, box-shadow 0.3s; }
+  .color-button { width: 60px; height: 60px; margin: 10px; border: none; border-radius: 50%; cursor: pointer; outline: none; transition: transform 0.2s, box-shadow 0.2s; }
+  .color-button:hover { transform: scale(1.2); box-shadow: 0 0 20px #fff; }
+  .button-container { display: flex; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<h1>Interactive Color Light</h1>
+<div class="lamp" id="lamp"></div>
+<div class="button-container">
+  <button class="color-button" style="background-color: red;" onclick="changeColor('red')"></button>
+  <button class="color-button" style="background-color: green;" onclick="changeColor('green')"></button>
+  <button class="color-button" style="background-color: blue;" onclick="changeColor('blue')"></button>
+  <button class="color-button" style="background-color: yellow;" onclick="changeColor('yellow')"></button>
+  <button class="color-button" style="background-color: purple;" onclick="changeColor('purple')"></button>
+  <button class="color-button" style="background-color: cyan;" onclick="changeColor('cyan')"></button>
+</div>
+<script>
+  const lamp = document.getElementById('lamp');
+  function changeColor(color) {
+    lamp.style.backgroundColor = color;
+    lamp.style.boxShadow = `0 0 80px ${color}, 0 0 150px ${color}, 0 0 250px ${color}`;
+  }
+</script>
+</body>
+</html>
